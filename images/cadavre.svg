@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1940 320" width="1940" height="320">
+<title>Cadavre Exquis</title>
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M74,34 C594.0,24 1346.0,32 1866,28 C1904,29 1912,56.4 1910,74 C1906,134.0 1914,212.0 1908,246 C1907,286 1883.6,291 1866,290 C1252.0,296 688.0,287 74,292 C34,291 28,263.6 32,246 C27,186.0 33,108.0 30,74 C31,36 52.0,33 74,34 Z" fill="#F4EEDA" stroke="#2E2E28" stroke-width="6"/>
+<path d="M82,56 C602.8,46 1337.1999999999998,54 1858,50 C1882,51 1890,70.0 1888,82 C1884,138.4 1892,203.2 1886,238 C1885,264 1870.0,269 1858,268 C1245.4,274 694.5999999999999,265 82,270 C56,269 50,250.0 54,238 C49,181.6 55,116.8 52,82 C53,58 67.0,55 82,56 Z" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="12 10"/>
+<g transform="translate(970.0 88) scale(1) translate(-970.0 0)">
+<g transform="translate(115 0)">
+<path d="M86,24 C70,2 40,0 22,16 C2,34 2,96 22,114 C40,130 70,128 86,106" stroke="#2E2E28" stroke-width="38"/>
+<path d="M86,24 C70,2 40,0 22,16 C2,34 2,96 22,114 C40,130 70,128 86,106" stroke="#FBF6E4" stroke-width="28"/>
+<path d="M86,24 C70,2 40,0 22,16 C2,34 2,96 22,114 C40,130 70,128 86,106" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+</g>
+<g transform="translate(253 0)">
+<path d="M0,130 L48,0 L96,130 M22,86 L74,86" stroke="#2E2E28" stroke-width="38"/>
+<path d="M0,130 L48,0 L96,130 M22,86 L74,86" stroke="#D5E2C8" stroke-width="28"/>
+<path d="M0,130 L48,0 L96,130 M22,86 L74,86" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+<path d="M30,30 L18,26 M24,46 L12,42 M18,62 L6,58" stroke="#2E2E28" stroke-width="3.5"/>
+</g>
+<g transform="translate(399 0)">
+<path d="M0,130 L0,0 L32,0 C94,0 94,130 32,130 Z" stroke="#2E2E28" stroke-width="38"/>
+<path d="M0,130 L0,0 L32,0 C94,0 94,130 32,130 Z" stroke="#FBF6E4" stroke-width="28"/>
+<path d="M0,130 L0,0 L32,0 C94,0 94,130 32,130 Z" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+<path d="M50,-14 L44,144" stroke="#2E2E28" stroke-width="3.5"/>
+</g>
+<g transform="translate(533 0)">
+<path d="M0,130 L48,0 L96,130 M22,86 L74,86" stroke="#2E2E28" stroke-width="38"/>
+<path d="M0,130 L48,0 L96,130 M22,86 L74,86" stroke="#D5E2C8" stroke-width="28"/>
+<path d="M0,130 L48,0 L96,130 M22,86 L74,86" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+<path d="M30,30 L18,26 M24,46 L12,42 M18,62 L6,58" stroke="#2E2E28" stroke-width="3.5"/>
+</g>
+<g transform="translate(679 0)">
+<path d="M0,0 L48,130 L96,0" stroke="#2E2E28" stroke-width="38"/>
+<path d="M0,0 L48,130 L96,0" stroke="#FBF6E4" stroke-width="28"/>
+<path d="M0,0 L48,130 L96,0" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+</g>
+<g transform="translate(825 0)">
+<path d="M0,130 L0,0 L38,0 C84,0 84,66 38,66 L0,66 M38,66 L80,130" stroke="#2E2E28" stroke-width="38"/>
+<path d="M0,130 L0,0 L38,0 C84,0 84,66 38,66 L0,66 M38,66 L80,130" stroke="#D5E2C8" stroke-width="28"/>
+<path d="M0,130 L0,0 L38,0 C84,0 84,66 38,66 L0,66 M38,66 L80,130" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+</g>
+<g transform="translate(955 0)">
+<g transform="translate(-6 -22) rotate(-6)"><rect x="0" y="0" width="96" height="132" fill="#D5E2C8" stroke="#2E2E28" stroke-width="3.5"/><rect x="8" y="8" width="80" height="116" fill="none" stroke="#2E2E28" stroke-width="2" stroke-dasharray="6 6"/><path d="M-8,30 L8,30 M-8,60 L8,60 M-8,90 L8,90 M-8,120 L8,120" stroke="#2E2E28" stroke-width="3"/></g>
+<path d="M70,0 L0,0 L0,130 L70,130 M0,65 L56,65" stroke="#2E2E28" stroke-width="38"/>
+<path d="M70,0 L0,0 L0,130 L70,130 M0,65 L56,65" stroke="#FBF6E4" stroke-width="28"/>
+<path d="M70,0 L0,0 L0,130 L70,130 M0,65 L56,65" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+</g>
+<g transform="translate(1075 0)">
+</g>
+<g transform="translate(1155 0)">
+<path d="M70,0 L0,0 L0,130 L70,130 M0,65 L56,65" stroke="#2E2E28" stroke-width="38"/>
+<path d="M70,0 L0,0 L0,130 L70,130 M0,65 L56,65" stroke="#FBF6E4" stroke-width="28"/>
+<path d="M70,0 L0,0 L0,130 L70,130 M0,65 L56,65" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+<path d="M-26,30 L26,10 M-18,22 L-10,38 M-4,14 L4,30 M10,8 L18,24" stroke="#2E2E28" stroke-width="3.5"/>
+</g>
+<g transform="translate(1275 0)">
+<path d="M0,0 L90,130 M90,0 L0,130" stroke="#2E2E28" stroke-width="38"/>
+<path d="M0,0 L90,130 M90,0 L0,130" stroke="#D5E2C8" stroke-width="28"/>
+<path d="M0,0 L90,130 M90,0 L0,130" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+</g>
+<g transform="translate(1415 0)">
+<path d="M50,0 C-17,0 -17,130 50,130 C117,130 117,0 50,0 Z M64,100 L102,140" stroke="#2E2E28" stroke-width="38"/>
+<path d="M50,0 C-17,0 -17,130 50,130 C117,130 117,0 50,0 Z M64,100 L102,140" stroke="#FBF6E4" stroke-width="28"/>
+<path d="M50,0 C-17,0 -17,130 50,130 C117,130 117,0 50,0 Z M64,100 L102,140" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+<path d="M50,-16 L50,16 M42,-6 L58,-6 M42,6 L58,6" stroke="#2E2E28" stroke-width="3.5"/>
+<path d="M-14,65 L16,65 M-4,57 L-4,73 M6,57 L6,73" stroke="#2E2E28" stroke-width="3.5"/>
+</g>
+<g transform="translate(1565 0)">
+<path d="M0,0 L0,80 C0,142 84,142 84,80 L84,0" stroke="#2E2E28" stroke-width="38"/>
+<path d="M0,0 L0,80 C0,142 84,142 84,80 L84,0" stroke="#D5E2C8" stroke-width="28"/>
+<path d="M0,0 L0,80 C0,142 84,142 84,80 L84,0" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+</g>
+<g transform="translate(1699 0)">
+<path d="M0,44 L0,130" stroke="#2E2E28" stroke-width="38"/>
+<path d="M0,44 L0,130" stroke="#FBF6E4" stroke-width="28"/>
+<path d="M0,44 L0,130" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+<path d="M0.0,-16.0 L4.7,-2.5 L19.0,-2.2 L7.6,6.5 L11.8,20.2 L0.0,12.0 L-11.8,20.2 L-7.6,6.5 L-19.0,-2.2 L-4.7,-2.5 Z" fill="#D5E2C8" stroke="#2E2E28" stroke-width="3.5" stroke-linejoin="round"/>
+</g>
+<g transform="translate(1749 0)">
+<path d="M72,20 C58,0 8,-2 6,32 C4,62 72,62 72,98 C72,134 14,134 2,108" stroke="#2E2E28" stroke-width="38"/>
+<path d="M72,20 C58,0 8,-2 6,32 C4,62 72,62 72,98 C72,134 14,134 2,108" stroke="#D5E2C8" stroke-width="28"/>
+<path d="M72,20 C58,0 8,-2 6,32 C4,62 72,62 72,98 C72,134 14,134 2,108" stroke="#2E2E28" stroke-width="2.5" stroke-dasharray="9 8"/>
+</g>
+</g>
+</g>
+</svg>
