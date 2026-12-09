@@ -57,6 +57,10 @@
 			</array>
 		</dict>
 	</array>
+	<!-- App Tracking Transparency prompt, requested by the ads repository
+	     before the ads SDK starts (lib/data/services/tracking_authorization_service.dart). -->
+	<key>NSUserTrackingUsageDescription</key>
+	<string>Your data will be used to show you more relevant ads. The app works the same if you don't allow it.</string>
 	<key>GADApplicationIdentifier</key>
 	<!-- AdMob App ID of the iOS app. Debug builds still request Google's test
 	     ad units (see lib/data/repositories/ads/ads_config.dart). -->

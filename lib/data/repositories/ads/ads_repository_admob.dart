@@ -5,6 +5,7 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 
 import 'package:cadavre_exquisite/data/repositories/ads/ads_config.dart';
 import 'package:cadavre_exquisite/data/repositories/ads/ads_repository.dart';
+import 'package:cadavre_exquisite/data/services/tracking_authorization_service.dart';
 import 'package:cadavre_exquisite/domain/models/ad_placement.dart';
 
 /// Debug-only: make the UMP consent flow behave as if the device were in the
@@ -19,15 +20,24 @@ const String _debugTestDeviceIds =
 
 /// [AdsRepository] backed by Google Mobile Ads and the User Messaging
 /// Platform (UMP) consent SDK. Only created on Android and iOS.
+///
+/// On iOS the App Tracking Transparency prompt comes after the UMP consent
+/// form and before the SDK starts, so no data used to track is collected
+/// without the user's permission (App Store guideline 5.1.2(i)).
 class AdsRepositoryAdmob extends AdsRepository {
   AdsRepositoryAdmob({
     AdsConfig config = AdsConfig.current,
     TargetPlatform? platform,
+    TrackingAuthorizationService? tracking,
   })  : _config = config,
-        _platform = platform ?? defaultTargetPlatform;
+        _platform = platform ?? defaultTargetPlatform,
+        _tracking = tracking ??
+            TrackingAuthorizationService(
+                platform: platform ?? defaultTargetPlatform);
 
   final AdsConfig _config;
   final TargetPlatform _platform;
+  final TrackingAuthorizationService _tracking;
   Future<void>? _initialization;
   Future<void>? _sdkInitialization;
 
@@ -143,6 +153,10 @@ class AdsRepositoryAdmob extends AdsRepository {
 
   Future<void> _startSdkIfAllowed() async {
     if (!await ConsentInformation.instance.canRequestAds()) return;
+    // ATT before the SDK starts (iOS only; shown at most once). Whatever the
+    // answer, ads may still be requested: without permission the SDK gets
+    // no IDFA and serves non-tracking ads.
+    await _tracking.request();
     await (_sdkInitialization ??= _startSdk());
   }
 

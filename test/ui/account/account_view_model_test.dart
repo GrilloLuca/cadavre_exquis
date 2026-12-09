@@ -239,6 +239,23 @@ void main() {
 
       expect(notifications.calls, isEmpty);
     });
+
+    test('an Apple user confirms with the Apple sheet', () async {
+      auth.usesPassword = false;
+      auth.usesApple = true;
+      final viewModel = create();
+      expect(viewModel.usesApple, isTrue);
+
+      auth.appleSheetConfirms = false;
+      await viewModel.deleteAccount.execute(null);
+      expect(viewModel.deleteAccount.value, isFalse);
+      expect(auth.isAuthenticated, isTrue);
+
+      auth.appleSheetConfirms = true;
+      await viewModel.deleteAccount.execute(null);
+      expect(viewModel.deleteAccount.value, isTrue);
+      expect(auth.isAuthenticated, isFalse);
+    });
   });
 
   group('ads', () {

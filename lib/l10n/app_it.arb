@@ -9,6 +9,7 @@
   "loginInvalidCredentials": "Email o password errati.",
   "registrationFailed": "Registrazione non riuscita. Riprova.",
   "googleSignInButton": "Continua con Google",
+  "appleSignInButton": "Continua con Apple",
   "passwordTooShort": "La password deve avere almeno 6 caratteri.",
 
   "roomSectionTitle": "Stanza",
@@ -286,6 +287,7 @@
   "deleteAccountTitle": "Eliminare il tuo account?",
   "deleteAccountMessage": "Il tuo account e il tuo nickname verranno eliminati definitivamente. Le parti che hai scritto restano nelle loro storie, come Anonimo.",
   "deleteAccountGoogleHint": "Per confermare ti verrà chiesto di scegliere di nuovo il tuo account Google.",
+  "deleteAccountAppleHint": "Per confermare ti verrà chiesto di accedere di nuovo con Apple.",
   "deleteAccountConfirmButton": "Elimina",
   "cancelButton": "Annulla",
   "accountDeleted": "Il tuo account è stato eliminato.",

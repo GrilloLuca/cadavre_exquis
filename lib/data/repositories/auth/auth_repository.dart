@@ -19,6 +19,10 @@ abstract class AuthRepository extends ChangeNotifier {
   /// so must enter it again to confirm sensitive actions.
   bool get usesPassword;
 
+  /// Whether the signed-in user signs in with Apple (and not with a
+  /// password), and so confirms sensitive actions with Apple.
+  bool get usesApple;
+
   Future<void> signInWithEmail({
     required String email,
     required String password,
@@ -33,14 +37,20 @@ abstract class AuthRepository extends ChangeNotifier {
   /// account picker.
   Future<bool> signInWithGoogle();
 
+  /// Signs in with Apple (iOS only). Returns false if the user dismissed the
+  /// Apple sheet.
+  Future<bool> signInWithApple();
+
   /// Confirms the signed-in user's identity, as a recent sign-in is required
   /// before deleting an account: with [password] for email/password users,
-  /// otherwise by picking the Google account again. Returns false if the
-  /// user dismissed the Google account picker.
+  /// with the Apple sheet for [usesApple] users, otherwise by picking the
+  /// Google account again. Returns false if the user dismissed the Google
+  /// account picker or the Apple sheet.
   Future<bool> reauthenticate({String? password});
 
   /// Permanently deletes the signed-in user, who must have just
-  /// [reauthenticate]d.
+  /// [reauthenticate]d. For Apple users it also revokes the app's Apple
+  /// tokens, as the App Store requires.
   Future<void> deleteAccount();
 
   /// Signs out, also of Google, so the account picker shows next time.

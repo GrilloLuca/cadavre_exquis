@@ -146,6 +146,12 @@ abstract class AppLocalizations {
   /// **'Continua con Google'**
   String get googleSignInButton;
 
+  /// No description provided for @appleSignInButton.
+  ///
+  /// In it, this message translates to:
+  /// **'Continua con Apple'**
+  String get appleSignInButton;
+
   /// No description provided for @passwordTooShort.
   ///
   /// In it, this message translates to:
@@ -559,6 +565,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Per confermare ti verrà chiesto di scegliere di nuovo il tuo account Google.'**
   String get deleteAccountGoogleHint;
+
+  /// No description provided for @deleteAccountAppleHint.
+  ///
+  /// In it, this message translates to:
+  /// **'Per confermare ti verrà chiesto di accedere di nuovo con Apple.'**
+  String get deleteAccountAppleHint;
 
   /// No description provided for @deleteAccountConfirmButton.
   ///

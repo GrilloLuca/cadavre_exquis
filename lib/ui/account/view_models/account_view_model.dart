@@ -198,12 +198,17 @@ class AccountViewModel extends ChangeNotifier {
   // ---- Account ----
 
   /// Whether the user signs in with a password, which they must enter again
-  /// to delete the account; otherwise they pick their Google account again.
+  /// to delete the account; otherwise they confirm with Apple ([usesApple])
+  /// or pick their Google account again.
   bool get usesPassword => _auth.usesPassword;
 
+  /// Whether the user signs in with Apple, and so confirms deleting the
+  /// account with the Apple sheet.
+  bool get usesApple => _auth.usesApple;
+
   /// Confirms the user's identity with the given password (null for Google
-  /// users), then deletes the account. Its value is false if the user
-  /// dismissed the Google account picker. Fails with an [AuthException]
+  /// and Apple users), then deletes the account. Its value is false if the
+  /// user dismissed the Google account picker or the Apple sheet. Fails with an [AuthException]
   /// (e.g. a wrong password).
   late final Command1<bool, String?> deleteAccount;
 

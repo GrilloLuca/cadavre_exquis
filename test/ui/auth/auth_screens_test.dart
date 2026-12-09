@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -140,6 +141,40 @@ void main() {
 
       expect(find.text(l10n.loginFailed), findsOneWidget);
       expect(find.text(l10n.googleSignInButton), findsOneWidget);
+    });
+
+    testWidgets('Sign in with Apple shows on iOS only', (tester) async {
+      await pump(tester, const WelcomeScreen());
+      expect(find.text(l10n.appleSignInButton), findsNothing);
+
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        await tester.pumpWidget(const SizedBox());
+        await pump(tester, const WelcomeScreen());
+        expect(find.text(l10n.appleSignInButton), findsOneWidget);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
+    });
+
+    testWidgets('Apple sign-in goes home, dismissing it stays',
+        (tester) async {
+      debugDefaultTargetPlatformOverride = TargetPlatform.iOS;
+      try {
+        auth.appleSheetConfirms = false;
+        await pump(tester, const WelcomeScreen());
+        await tester.tap(find.text(l10n.appleSignInButton));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.appleSignInButton), findsOneWidget);
+        expect(find.text(l10n.loginFailed), findsNothing);
+
+        auth.appleSheetConfirms = true;
+        await tester.tap(find.text(l10n.appleSignInButton));
+        await tester.pumpAndSettle();
+        expect(find.text('home'), findsOneWidget);
+      } finally {
+        debugDefaultTargetPlatformOverride = null;
+      }
     });
   });
 }

@@ -9,6 +9,7 @@
   "loginInvalidCredentials": "Incorrect email or password.",
   "registrationFailed": "Registration failed. Please try again.",
   "googleSignInButton": "Continue with Google",
+  "appleSignInButton": "Continue with Apple",
   "passwordTooShort": "Password must be at least 6 characters.",
 
   "roomSectionTitle": "Room",
@@ -83,6 +84,7 @@
   "deleteAccountTitle": "Delete your account?",
   "deleteAccountMessage": "Your account and nickname will be deleted permanently. The parts you wrote stay in their stories, shown as Anonymous.",
   "deleteAccountGoogleHint": "You'll be asked to choose your Google account again to confirm.",
+  "deleteAccountAppleHint": "You'll be asked to sign in with Apple again to confirm.",
   "deleteAccountConfirmButton": "Delete",
   "cancelButton": "Cancel",
   "accountDeleted": "Your account has been deleted.",
