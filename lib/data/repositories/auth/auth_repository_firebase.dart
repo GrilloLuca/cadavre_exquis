@@ -1,13 +1,15 @@
 import 'dart:async';
 
 import 'package:firebase_auth/firebase_auth.dart';
+import 'package:flutter/foundation.dart';
 
 import 'package:cadavre_exquisite/data/repositories/auth/auth_repository.dart';
 import 'package:cadavre_exquisite/data/services/google_sign_in_service.dart';
 import 'package:cadavre_exquisite/domain/models/auth_error.dart';
 
 /// [AuthRepository] backed by Firebase Auth, with Google accounts linked
-/// through [GoogleSignInService].
+/// through [GoogleSignInService] and Apple accounts through Firebase's own
+/// Sign in with Apple flow (the native sheet on iOS).
 class AuthRepositoryFirebase extends AuthRepository {
   AuthRepositoryFirebase({
     required GoogleSignInService googleSignIn,
@@ -28,6 +30,21 @@ class AuthRepositoryFirebase extends AuthRepository {
   bool _isReady = false;
   bool _isAuthenticated = false;
 
+  /// The authorization code of the last Apple [reauthenticate], used by
+  /// [deleteAccount] to revoke the app's Apple tokens.
+  String? _appleAuthorizationCode;
+
+  /// Error codes Firebase uses when the user dismisses the Apple sheet.
+  static const Set<String> _appleCanceledCodes = {
+    'canceled',
+    'web-context-canceled',
+  };
+
+  /// Only the email is requested: the app keys users by it, and shows
+  /// nicknames instead of names. It may be an Apple private relay address.
+  static AppleAuthProvider _appleProvider() =>
+      AppleAuthProvider()..addScope('email');
+
   @override
   bool get isReady => _isReady;
 
@@ -42,6 +59,13 @@ class AuthRepositoryFirebase extends AuthRepository {
       _auth.currentUser?.providerData
           .any((info) => info.providerId == EmailAuthProvider.PROVIDER_ID) ??
       false;
+
+  @override
+  bool get usesApple =>
+      !usesPassword &&
+      (_auth.currentUser?.providerData
+              .any((info) => info.providerId == AppleAuthProvider.PROVIDER_ID) ??
+          false);
 
   /// Runs [action], turning Firebase Auth failures into [AuthException]s.
   static Future<T> _guard<T>(Future<T> Function() action) async {
@@ -96,8 +120,31 @@ class AuthRepositoryFirebase extends AuthRepository {
       });
 
   @override
+  Future<bool> signInWithApple() => _guard(() async {
+        try {
+          await _auth.signInWithProvider(_appleProvider());
+          return true;
+        } on FirebaseAuthException catch (e) {
+          if (_appleCanceledCodes.contains(e.code)) return false;
+          rethrow;
+        }
+      });
+
+  @override
   Future<bool> reauthenticate({String? password}) => _guard(() async {
         final user = _auth.currentUser!;
+        if (password == null && usesApple) {
+          try {
+            final result =
+                await user.reauthenticateWithProvider(_appleProvider());
+            _appleAuthorizationCode =
+                result.additionalUserInfo?.authorizationCode;
+            return true;
+          } on FirebaseAuthException catch (e) {
+            if (_appleCanceledCodes.contains(e.code)) return false;
+            rethrow;
+          }
+        }
         final AuthCredential credential;
         if (password != null) {
           credential = EmailAuthProvider.credential(
@@ -117,6 +164,18 @@ class AuthRepositoryFirebase extends AuthRepository {
   /// email from Firestore.
   @override
   Future<void> deleteAccount() => _guard(() async {
+        final appleCode = _appleAuthorizationCode;
+        _appleAuthorizationCode = null;
+        if (appleCode != null) {
+          // A failed revocation must not leave the user unable to delete
+          // the account: they can still revoke it in their Apple settings.
+          try {
+            await _auth.revokeTokenWithAuthorizationCode(appleCode);
+          } on FirebaseAuthException catch (e) {
+            debugPrint('AuthRepository: Apple token revocation failed: '
+                '${e.code} ${e.message}');
+          }
+        }
         await _auth.currentUser!.delete();
         await _googleSignIn.signOut();
       });

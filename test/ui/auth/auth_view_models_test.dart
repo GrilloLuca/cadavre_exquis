@@ -54,6 +54,37 @@ void main() {
     expect(auth.isAuthenticated, isTrue);
   });
 
+  test('Apple sign-in: true when signed in, false when dismissed', () async {
+    final viewModel = WelcomeViewModel(
+        authRepository: auth, featureFlags: FakeFeatureFlagsRepository());
+
+    auth.appleSheetConfirms = false;
+    await viewModel.signInWithApple.execute();
+    expect(viewModel.signInWithApple.value, isFalse);
+    expect(auth.isAuthenticated, isFalse);
+
+    auth.appleSheetConfirms = true;
+    await viewModel.signInWithApple.execute();
+    expect(viewModel.signInWithApple.value, isTrue);
+    expect(auth.isAuthenticated, isTrue);
+    viewModel.dispose();
+  });
+
+  test('Sign in with Apple is offered on iOS only', () {
+    final ios = WelcomeViewModel(
+        authRepository: auth,
+        featureFlags: FakeFeatureFlagsRepository(),
+        isIos: true);
+    final android = WelcomeViewModel(
+        authRepository: auth,
+        featureFlags: FakeFeatureFlagsRepository(),
+        isIos: false);
+    expect(ios.showAppleSignIn, isTrue);
+    expect(android.showAppleSignIn, isFalse);
+    ios.dispose();
+    android.dispose();
+  });
+
   group('email login button', () {
     WelcomeViewModel build(FakeFeatureFlagsRepository flags,
             {required bool isIos, bool debugBuild = false}) =>

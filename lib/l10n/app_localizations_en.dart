@@ -33,6 +33,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get googleSignInButton => 'Continue with Google';
 
   @override
+  String get appleSignInButton => 'Continue with Apple';
+
+  @override
   String get passwordTooShort => 'Password must be at least 6 characters.';
 
   @override
@@ -317,6 +320,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get deleteAccountGoogleHint =>
       'You\'ll be asked to choose your Google account again to confirm.';
+
+  @override
+  String get deleteAccountAppleHint =>
+      'You\'ll be asked to sign in with Apple again to confirm.';
 
   @override
   String get deleteAccountConfirmButton => 'Delete';

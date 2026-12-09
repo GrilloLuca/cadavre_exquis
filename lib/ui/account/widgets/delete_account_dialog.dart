@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:cadavre_exquisite/l10n/app_localizations.dart';
 
 /// The user's answer to [DeleteAccountDialog]: [password] is set for
-/// email/password users and null for Google users.
+/// email/password users and null for Google and Apple users.
 class DeleteConfirmation {
   const DeleteConfirmation(this.password);
 
@@ -13,9 +13,16 @@ class DeleteConfirmation {
 /// Confirms deleting the account; for email/password users it also asks
 /// for the password. Pops with a [DeleteConfirmation], or null if cancelled.
 class DeleteAccountDialog extends StatefulWidget {
-  const DeleteAccountDialog({super.key, required this.usesPassword});
+  const DeleteAccountDialog({
+    super.key,
+    required this.usesPassword,
+    this.usesApple = false,
+  });
 
   final bool usesPassword;
+
+  /// Whether the user confirms with Apple rather than Google, for the hint.
+  final bool usesApple;
 
   @override
   State<DeleteAccountDialog> createState() => _DeleteAccountDialogState();
@@ -60,6 +67,8 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
               onSubmitted: (_) => _confirm(),
               decoration: InputDecoration(hintText: l10n.passwordHint),
             )
+          else if (widget.usesApple)
+            Text(l10n.deleteAccountAppleHint)
           else
             Text(l10n.deleteAccountGoogleHint),
         ],

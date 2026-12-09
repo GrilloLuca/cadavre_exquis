@@ -11,11 +11,13 @@ import 'package:cadavre_exquisite/data/repositories/feature_flags/feature_flags_
 import 'package:cadavre_exquisite/ui/auth/view_models/welcome_view_model.dart';
 import 'package:cadavre_exquisite/domain/models/app_config.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:cadavre_exquisite/utils/command.dart';
 
 import '../../core/ui/cream_card.dart';
 
-/// First screen for signed-out users: Google sign-in (and email login in
-/// debug builds, or on iOS when the Firestore flag is on), and the terms of use that signing in accepts. Creates its [WelcomeViewModel] once, in `initState` (see
+/// First screen for signed-out users: Google sign-in, Sign in with Apple on
+/// iOS (and email login in debug builds, or on iOS when the Firestore flag
+/// is on), and the terms of use that signing in accepts. Creates its [WelcomeViewModel] once, in `initState` (see
 /// `ChatScreen`).
 class WelcomeScreen extends StatefulWidget {
   static String id = "welcome_screen";
@@ -39,7 +41,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       authRepository: context.read<AuthRepository>(),
       featureFlags: context.read<FeatureFlagsRepository>(),
     );
-    _viewModel.signInWithGoogle.addListener(_onSignInChanged);
+    _viewModel.signInWithGoogle.addListener(_onGoogleSignInChanged);
+    _viewModel.signInWithApple.addListener(_onAppleSignInChanged);
     controller = AnimationController(
       duration: Duration(seconds: 1),
       vsync: this,
@@ -54,7 +57,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
 
   @override
   void dispose() {
-    _viewModel.signInWithGoogle.removeListener(_onSignInChanged);
+    _viewModel.signInWithGoogle.removeListener(_onGoogleSignInChanged);
+    _viewModel.signInWithApple.removeListener(_onAppleSignInChanged);
     _viewModel.dispose();
     controller.dispose();
     super.dispose();
@@ -94,8 +98,60 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                 //     ),
                 //   ],
                 // ),
-                // Email/password login: debug builds, and iOS while the
-                // `appConfig/flags.iosEmailLogin` flag is on.
+                // ChatButton(
+                //   text: AppLocalizations.of(context)!.registerButton,
+                //   color: AppColors.primaryDark,
+                //   onPressed: () {
+                //     Navigator.pushNamed(context, RegistrationScreen.id);
+                //   },
+                // ),
+                ListenableBuilder(
+                  listenable: Listenable.merge([
+                    _viewModel.signInWithGoogle,
+                    _viewModel.signInWithApple,
+                  ]),
+                  builder: (context, _) {
+                    final l10n = AppLocalizations.of(context)!;
+                    if (_viewModel.signingIn) {
+                      return const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 16.0),
+                        child: Center(child: CircularProgressIndicator()),
+                      );
+                    }
+                    return Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: <Widget>[
+                        // Apple's style: a black button with the Apple logo,
+                        // as prominent as Google's.
+                        if (_viewModel.showAppleSignIn)
+                          ChatButton(
+                            text: l10n.appleSignInButton,
+                            color: Colors.black,
+                            icon: const Icon(
+                              Icons.apple,
+                              size: 22.0,
+                              color: Colors.white,
+                            ),
+                            onPressed: _viewModel.signInWithApple.execute,
+                          ),
+                        ChatButton(
+                          text: l10n.googleSignInButton,
+                          color: Colors.white,
+                          icon: SvgPicture.asset(
+                            'images/google_g.svg',
+                            height: 20.0,
+                            width: 20.0,
+                          ),
+                          onPressed: _viewModel.signInWithGoogle.execute,
+                        ),
+                      ],
+                    );
+                  },
+                ),
+                // Email/password login, below the sign-in buttons: debug
+                // builds, and iOS while the `appConfig/flags.iosEmailLogin`
+                // flag is on.
                 ListenableBuilder(
                   listenable: _viewModel,
                   builder: (context, _) => _viewModel.showEmailLogin
@@ -107,32 +163,6 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                           },
                         )
                       : const SizedBox.shrink(),
-                ),
-                // ChatButton(
-                //   text: AppLocalizations.of(context)!.registerButton,
-                //   color: AppColors.primaryDark,
-                //   onPressed: () {
-                //     Navigator.pushNamed(context, RegistrationScreen.id);
-                //   },
-                // ),
-                ListenableBuilder(
-                  listenable: _viewModel.signInWithGoogle,
-                  builder: (context, _) => _viewModel.signInWithGoogle.running
-                      ? const Padding(
-                          padding: EdgeInsets.symmetric(vertical: 16.0),
-                          child: Center(child: CircularProgressIndicator()),
-                        )
-                      : ChatButton(
-                          text:
-                              AppLocalizations.of(context)!.googleSignInButton,
-                          color: Colors.white,
-                          icon: SvgPicture.asset(
-                            'images/google_g.svg',
-                            height: 20.0,
-                            width: 20.0,
-                          ),
-                          onPressed: _viewModel.signInWithGoogle.execute,
-                        ),
                 ),
                 const SizedBox(height: 16.0),
                 CreamCard(
@@ -185,8 +215,12 @@ class _WelcomeScreenState extends State<WelcomeScreen>
     );
   }
 
-  void _onSignInChanged() {
-    final signIn = _viewModel.signInWithGoogle;
+  void _onGoogleSignInChanged() =>
+      _onSignInChanged(_viewModel.signInWithGoogle);
+
+  void _onAppleSignInChanged() => _onSignInChanged(_viewModel.signInWithApple);
+
+  void _onSignInChanged(Command0<bool> signIn) {
     if (signIn.running) return;
     if (signIn.error != null) {
       signIn.clearResult();
@@ -198,7 +232,8 @@ class _WelcomeScreenState extends State<WelcomeScreen>
       );
       return;
     }
-    // False: the user dismissed the account picker; stay here.
+    // False: the user dismissed the account picker or the Apple sheet; stay
+    // here.
     if (signIn.completed && signIn.value == true) {
       Navigator.pushNamedAndRemoveUntil(
         context,

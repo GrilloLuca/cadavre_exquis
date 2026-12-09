@@ -90,8 +90,10 @@ Manual test of consent: `flutter run --dart-define=ADMOB_DEBUG_EEA=true`.
   `ios/fastlane/Fastfile` build lanes; fail clearly if missing; document the
   secret in `docs/CI_CD.md`. `release.yml` promotes the beta binary without
   rebuilding, so production ids must already be in the beta build.
-- [x] **`ios/fastlane/Fastfile`**: `add_id_info_uses_idfa: false` stays
-  correct: no ATT, so the IDFA is never read (decision 4).
+- [ ] **`ios/fastlane/Fastfile`**: `add_id_info_uses_idfa: false` is no
+  longer accurate since ATT is in (decision 4). Apple now takes the answer
+  from the privacy labels; check whether fastlane still sends this field
+  before flipping it, as a deprecated IDFA declaration can fail the lane.
 - [ ] **AdBanner tests** (QA finding 4): mock the
   `plugins.flutter.io/google_mobile_ads` MethodChannel to cover dispose
   during load, reload on width change, failed load.
@@ -125,9 +127,16 @@ Manual test of consent: `flutter run --dart-define=ADMOB_DEBUG_EEA=true`.
    the completed-stories list (still outside the `IndexedStack`).
 3. **Interstitials**: none for now, only after reading a story, or also after
    writing the epilogue?
-4. ~~**iOS tracking (ATT)**~~ — decided 2026-10-20: **no tracking**. No ATT
-   prompt and no IDFA message in AdMob; `NSUserTrackingUsageDescription`
-   removed, so iOS ads are non-personalised. App Store privacy labels declare
-   no data used to track.
+4. ~~**iOS tracking (ATT)**~~ — decided 2026-10-20: no tracking; **reversed
+   2026-12-07** after App Review rejected 1.1.5 (36) under guideline 5.1.2(i):
+   the UMP GDPR form tells users the app tracks, so ATT is required. Now on
+   iOS the order is UMP form → ATT prompt → `MobileAds.initialize()`
+   (`AdsRepositoryAdmob._startSdkIfAllowed`, through
+   `lib/data/services/tracking_authorization_service.dart` and the
+   `cadavre_exquisite/tracking` channel in `ios/Runner/AppDelegate.swift`).
+   `NSUserTrackingUsageDescription` is back in `Info.plist` (English only).
+   App Store privacy labels must declare data used to track (device ID,
+   advertising data, linked to third-party ads). Don't also publish an IDFA
+   explainer message in AdMob, or users get two pre-prompts.
 5. **Domain** for `app-ads.txt` and the privacy policy.
 6. **"Remove ads" purchase**: yes/no, when.

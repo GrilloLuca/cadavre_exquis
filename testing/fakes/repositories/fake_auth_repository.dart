@@ -5,8 +5,11 @@ import 'package:cadavre_exquisite/domain/models/auth_error.dart';
 /// signed in as [email] (or signed out when null). Accepts any password
 /// except [wrongPassword].
 class FakeAuthRepository extends AuthRepository {
-  FakeAuthRepository({String? email, this.usesPassword = true})
-      : _email = email;
+  FakeAuthRepository({
+    String? email,
+    this.usesPassword = true,
+    this.usesApple = false,
+  }) : _email = email;
 
   String? _email;
 
@@ -15,6 +18,10 @@ class FakeAuthRepository extends AuthRepository {
   /// When false, [signInWithGoogle] and [reauthenticate] without a password
   /// behave as if the user dismissed the Google account picker.
   bool googlePickerConfirms = true;
+
+  /// When false, [signInWithApple] and [reauthenticate] of an Apple user
+  /// behave as if the user dismissed the Apple sheet.
+  bool appleSheetConfirms = true;
 
   /// When set, signing in or registering throws it.
   Object? failWith;
@@ -26,6 +33,9 @@ class FakeAuthRepository extends AuthRepository {
 
   @override
   bool usesPassword;
+
+  @override
+  bool usesApple;
 
   @override
   bool get isReady => true;
@@ -74,8 +84,18 @@ class FakeAuthRepository extends AuthRepository {
   }
 
   @override
+  Future<bool> signInWithApple() async {
+    _checkFailure();
+    if (!appleSheetConfirms) return false;
+    _signIn('apple.user@privaterelay.appleid.com');
+    return true;
+  }
+
+  @override
   Future<bool> reauthenticate({String? password}) async {
-    if (password == null) return googlePickerConfirms;
+    if (password == null) {
+      return usesApple ? appleSheetConfirms : googlePickerConfirms;
+    }
     if (password == wrongPassword) {
       throw const AuthException(AuthErrorCode.invalidCredentials);
     }

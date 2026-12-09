@@ -97,8 +97,10 @@ class _AccountScreenState extends State<AccountScreen> {
   Future<void> _deleteAccount() async {
     final confirmation = await showDialog<DeleteConfirmation>(
       context: context,
-      builder: (_) =>
-          DeleteAccountDialog(usesPassword: _viewModel.usesPassword),
+      builder: (_) => DeleteAccountDialog(
+        usesPassword: _viewModel.usesPassword,
+        usesApple: _viewModel.usesApple,
+      ),
     );
     if (confirmation == null || !mounted) return;
     _viewModel.deleteAccount.execute(confirmation.password);
@@ -117,7 +119,8 @@ class _AccountScreenState extends State<AccountScreen> {
           : l10n.genericError);
       return;
     }
-    // False: the user dismissed the Google account picker.
+    // False: the user dismissed the Google account picker or the Apple
+    // sheet.
     if (delete.completed && delete.value == true) {
       // Shown by the app's messenger, so it outlives this screen.
       ScaffoldMessenger.of(context)
