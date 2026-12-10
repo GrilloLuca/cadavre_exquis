@@ -4,7 +4,8 @@
 # Auth uses an App Store Connect API key (no 2FA prompts on CI):
 #   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_CONTENT (base64 of the .p8 file)
 # Signing uses fastlane match: MATCH_GIT_URL, MATCH_PASSWORD
-#   (+ MATCH_GIT_BASIC_AUTHORIZATION on CI). See docs/CI_CD.md.
+#   (+ MATCH_GIT_BASIC_AUTHORIZATION on CI, built from the
+#   MATCH_GIT_TOKEN secret by deploy.yml). See docs/CI_CD.md.
 
 default_platform(:ios)
 

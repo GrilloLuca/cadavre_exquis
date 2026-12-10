@@ -98,6 +98,17 @@ jobs:
           printf '%s' "$ADMOB_CONFIG_JSON" > ads.json
           python3 -m json.tool ads.json > /dev/null || { echo "::error::ADMOB_CONFIG_JSON is empty or not valid JSON"; exit 1; }
       - run: flutter pub get
+      # match reads the certificates repo with a Basic auth header; it's
+      # built here from the raw token so no hand-made base64 can break it.
+      - name: Build match git credentials
+        env:
+          MATCH_GIT_TOKEN: ${{ secrets.MATCH_GIT_TOKEN }}
+        run: |
+          token="$(printf '%s' "$MATCH_GIT_TOKEN" | tr -d '[:space:]')"
+          [ -n "$token" ] || { echo "::error::MATCH_GIT_TOKEN is empty: set it to the fine-grained PAT that can read the certificates repo"; exit 1; }
+          auth="$(printf '%s' "GrilloLuca:$token" | base64 | tr -d '\n')"
+          echo "::add-mask::$auth"
+          echo "MATCH_GIT_BASIC_AUTHORIZATION=$auth" >> "$GITHUB_ENV"
       - name: Build & upload to TestFlight
         working-directory: ios
         env:
@@ -106,7 +117,6 @@ jobs:
           ASC_KEY_CONTENT: ${{ secrets.ASC_KEY_CONTENT }}
           MATCH_GIT_URL: ${{ secrets.MATCH_GIT_URL }}
           MATCH_PASSWORD: ${{ secrets.MATCH_PASSWORD }}
-          MATCH_GIT_BASIC_AUTHORIZATION: ${{ secrets.MATCH_GIT_BASIC_AUTHORIZATION }}
           # -showBuildSettings resolves the Swift packages first, which takes
           # far longer than fastlane's 3s default on a fresh runner.
           FASTLANE_XCODEBUILD_SETTINGS_TIMEOUT: "120"

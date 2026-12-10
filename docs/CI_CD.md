@@ -50,7 +50,7 @@ the version name comes from `pubspec.yaml` (`version: 1.0.0+1` → `1.0.0`) — 
 | `MATCH_GIT_URL` | HTTPS URL of the certificates repo |
 | `MATCH_PASSWORD` | match passphrase |
 | `ADMOB_CONFIG_JSON` | AdMob ad unit ids for release builds, as JSON: `{"ADMOB_BANNER_COMPLETE_STORIES_ANDROID": "ca-app-pub-…/…", …}` (names in `docs/ADMOB.md`). The Android and iOS builds fail without it; an id left out means no ad in that spot |
-| `MATCH_GIT_BASIC_AUTHORIZATION` | `echo -n 'GrilloLuca:<PAT>' \| base64 \| pbcopy` — fine-grained PAT with *Contents: read* on the certificates repo |
+| `MATCH_GIT_TOKEN` | The raw fine-grained PAT (`github_pat_…`) with *Contents: read-only* on the certificates repo. The deploy workflow encodes it into match's Basic auth header itself. |
 
 Optional repo **variables** (same page, *Variables* tab): `PLAY_RELEASE_STATUS` (`draft`/`completed`), `IOS_AUTOMATIC_RELEASE` (`true` = release automatically after approval).
 
