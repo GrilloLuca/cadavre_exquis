@@ -1,4 +1,4 @@
-Scrivi una storia con degli sconosciuti, un turno alla cieca alla volta.
+Scrivi una storia insieme ad altri giocatori, un turno alla cieca alla volta.
 
 Cadavre Exquisite porta sul telefono il celebre gioco surrealista del "cadavere squisito". Ogni storia è scritta da quattro autori diversi, e ognuno vede solo le ultime cinque parole di chi è venuto prima. Nessuno sa dove andrà a finire la storia finché non è completa, poi tutti possono leggere il risultato intero: inaspettato, divertente, a volte poetico.
 
@@ -37,11 +37,14 @@ Crea una stanza privata con nome e password e condividila con amici, compagni di
 Turni equi
 Una storia può essere scritta da una sola persona alla volta. Mentre scrivi, la storia è bloccata e gli altri vedono che qualcuno la sta scrivendo, così nessuno può scrivere la stessa parte. Non puoi nemmeno scrivere due parti di fila, quindi ogni storia ha davvero più autori.
 
-Nickname o anonimato
-Scegli un nickname da mostrare accanto alle tue parti nelle storie completate, oppure resta anonimo. Decidi tu.
+Il tuo nickname
+Scegli un nickname da mostrare accanto alle tue parti nelle storie completate.
+
+Sicuro e moderato
+Ogni parte viene controllata automaticamente prima di essere pubblicata, e puoi segnalare qualsiasi parte o bloccarne l'autore dal menu accanto. Esaminiamo le segnalazioni entro 24 ore e rimuoviamo i contenuti che violano le regole.
 
 Accesso rapido
-Entra con il tuo account Google, senza una nuova password da ricordare.
+Entra con il tuo account Apple o Google, senza una nuova password da ricordare.
 
 PER CHI È
 • Chi scrive e cerca un esercizio creativo fuori dal comune.

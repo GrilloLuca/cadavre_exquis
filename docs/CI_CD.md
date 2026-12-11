@@ -64,6 +64,7 @@ cd ios     && bundle exec fastlane ios beta              # or: release, certs
 - Run **Release** for iOS after the TestFlight build has finished processing (usually 10–30 min).
 - Cost: free for public repos. Private repos get 2,000 free minutes/month, and macOS minutes count 10×, so an iOS build (~15–20 min) uses ~150–200 of them.
 - Flutter is pinned with `flutter-version` in `ci.yml` and `deploy.yml` (both jobs). Raise it in all three places together; Flutter 3.50 and later need Gradle 9.3.1+ in `android/gradle/wrapper/gradle-wrapper.properties` first.
+- **Before April 2027:** App Store Connect will only accept builds made with Xcode 27 (iOS 27 SDK) or later (ITMS-90725, first warned on 1.1.11 build 37, built with the iOS 26.2 SDK). The iOS job runs on `macos-15` with `xcode-version: latest-stable`, and Xcode 27 will likely need a newer macOS. Once Xcode 27 is stable, move `runs-on` in `deploy.yml` to the newest macOS runner and check the app on a device.
 
 ## Releasing a new version
 1. Bump the version name in `pubspec.yaml` in your PR: `patch` (1.0.0 → 1.0.1), `minor` (→ 1.1.0) or `major` (→ 2.0.0).
